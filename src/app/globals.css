@@ -78,16 +78,9 @@ input[type="checkbox"] {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* The shop does not use receipts: the browser's own Print command gives a blank page. */
 @media print {
-  html,
   body {
-    background: #fff !important;
-    color-scheme: light;
-  }
-  .no-print {
     display: none !important;
-  }
-  .receipt {
-    border: 0;
   }
 }

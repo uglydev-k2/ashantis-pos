@@ -134,7 +134,7 @@ interface Movement {
 
 const KIND_LABEL: Record<string, string> = {
   opening: "Opening stock", delivery: "Delivery", sale: "Sale", reversal: "Reversal", damage: "Damage",
-  count_correction: "Count correction", adjustment: "Adjustment",
+  count_correction: "Count correction", adjustment: "Adjustment", web_order: "Website order", web_cancel: "Website order cancelled",
 };
 
 function ProductDetail({ product, onClose, onAction }: { product: Product; onClose: () => void; onAction: (k: "receive" | "adjust" | "edit") => void }) {
@@ -508,7 +508,7 @@ function ProductEditor({ product, onClose }: { product: Product | null; onClose:
           </Button>
         </div>
         {conversionChanged && (
-          <Notice tone="warn">Changing a conversion affects future sales and receiving only. Past receipts and their reversals keep the count they were sold with.</Notice>
+          <Notice tone="warn">Changing a conversion affects future sales and receiving only. Past sales and their reversals keep the count they were sold with.</Notice>
         )}
         {error && <Notice tone="danger">{error}</Notice>}
       </div>

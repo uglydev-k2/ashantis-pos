@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { usePos } from "./PosProvider";
 import { useBasket } from "./BasketProvider";
 import { Badge, Button, Field, Icon, LedgerRow, Notice, ProductPhoto, Segmented, Sheet, Stepper, inputClass } from "./ui";
-import { ReceiptView } from "./ReceiptView";
+import { receiptName } from "./ReceiptView";
 import { formatGHS, parseCedis, quickTenders, toCedisInput } from "@/lib/money";
 import { activeUnits, itemLabel, plural, productTitle, stockBreakdown, unitLabel } from "@/lib/units";
 import { changeDue, findShortages } from "@/lib/basket";
@@ -118,7 +118,11 @@ export function SellScreen({ goTo }: { goTo: (t: Tab) => void }) {
               <p className="tabular text-3xl font-bold text-ok">{formatGHS(receipt.payment.change_given)}</p>
             </div>
           )}
-          <ReceiptView r={receipt} />
+          <p className="tabular text-center text-lg">
+            {receipt.lines.reduce((n, l) => n + l.quantity, 0)} item{receipt.lines.reduce((n, l) => n + l.quantity, 0) === 1 ? "" : "s"} · <strong>{formatGHS(receipt.total)}</strong> ·{" "}
+            {receipt.payment.method === "cash" ? "Cash" : receipt.payment.method === "momo" ? "MoMo" : `On book${receipt.customer ? ` for ${receipt.customer.name}` : ""}`}
+          </p>
+          <p className="tabular mt-1 text-center text-sm text-muted">Sale {receiptName(receipt)}</p>
         </Sheet>
       )}
     </div>

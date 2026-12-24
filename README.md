@@ -6,18 +6,20 @@ It does what Tilla does: cash, Mobile Money and book sales, shifts and drawer co
 
 **Changed for this shop**
 
-- **Model codes.** Several products share a name (three are called "Rice cooker, mixed colour"), so the code from the website is on every card, search and receipt. It is stored in the framework's `variant` field. Typing a full code in Sell and pressing Enter adds that product.
+- **Model codes.** Several products share a name (three are called "Rice cooker, mixed colour"), so the code from the website is on every card, search and sale. It is stored in the framework's `variant` field. Typing a full code in Sell and pressing Enter adds that product.
 - **Photos.** Each product links to its photo on the website, shown small and kept on the device for offline use.
 - **Her catalogue.** An empty shop can load the 77 website products in one go (`src/data/catalogue.json`, copied on 24 Dec 2026).
 - **Count stock.** One sheet for the whole shop. Sales made after a shelf was counted are kept.
 - **Receive delivery.** One sheet for a whole container.
+- **One stock count with the website.** The website reads stock from the till and takes stock from it when someone orders. See [docs/website-link.md](docs/website-link.md).
+- **No receipts.** The till never prints or offers one. **Sales** keeps a record of each sale for look-ups and returns.
 - **Stock totals.** Value at selling price (owner only), items on hand, running low, out of stock.
 
 ## Before real use
 
 - **Set a price for the 10-piece cookware set UC-TS0810.** The website lists it at GH₵1.00, so it was loaded without a price and cannot be sold until it has one.
 - **Count the shelves.** Opening stock is the website's figure, which nobody has checked against the shop.
-- **The website and this till do not share stock.** A sale here does not lower the website's figure, and an online order does not lower this one.
+- **Connect the website.** The till's side of the stock link is ready, but the website still keeps its own figures until its developer follows [docs/website-link.md](docs/website-link.md).
 - **Enter the shop's MoMo wallet** under More. MoMo is confirmed by hand by the cashier.
 
 ## 1. Run it locally
@@ -89,8 +91,10 @@ The integration tests need the local database running. They create their own sho
 - Stock changes, returns, and opening or closing a shift need a connection. Only selling works offline.
 - A return covers the whole sale, not one item from it.
 - No cost prices, so there is no profit report.
-- No link to the website's orders or stock, and no automatic MoMo check.
-- Not yet tried on a real phone, or with a receipt printer.
+- Website orders change the stock but are not counted as till sales, so their money is not in the shift or sales totals.
+- A till that is offline cannot tell the website what it sells until it reconnects, so the last item could sell twice in that time.
+- No automatic MoMo check.
+- Not yet tried on a real phone.
 
 ## 5. How it holds together
 

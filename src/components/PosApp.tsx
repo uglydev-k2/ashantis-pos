@@ -97,7 +97,7 @@ function StatusLine() {
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: "sell", label: "Sell", icon: "sell" },
   { id: "stock", label: "Stock", icon: "stock" },
-  { id: "receipts", label: "Receipts", icon: "receipts" },
+  { id: "receipts", label: "Sales", icon: "receipts" },
   { id: "shift", label: "Shift", icon: "shift" },
   { id: "more", label: "More", icon: "more" },
 ];
@@ -141,7 +141,7 @@ function Shell() {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
       {/* Side rail on wide screens */}
-      <nav aria-label="Main" className="no-print sticky top-0 hidden h-dvh w-24 shrink-0 flex-col gap-1 border-r border-line bg-card p-2 md:flex">
+      <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-24 shrink-0 flex-col gap-1 border-r border-line bg-card p-2 md:flex">
         <Wordmark className="mb-4 w-full px-1 pt-3 text-center" />
         {TABS.map((t) => (
           <NavButton key={t.id} t={t} active={tab === t.id} onClick={() => setTab(t.id)} badge={t.id === "shift" ? counts.conflicts : 0} rail />
@@ -149,7 +149,7 @@ function Shell() {
       </nav>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="no-print sticky top-0 z-30 bg-paper">
+        <header className="sticky top-0 z-30 bg-paper">
           <div className="flex items-center justify-between gap-2 border-b border-line bg-paper px-4 py-2 md:hidden">
             <span className="truncate font-bold">{shop?.name ?? "Ashanti's Kitchenware"}</span>
             <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted">
@@ -169,14 +169,14 @@ function Shell() {
         </main>
 
         {/* Bottom tabs on phones */}
-        <nav aria-label="Main" className="no-print safe-bottom fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line-strong bg-card md:hidden">
+        <nav aria-label="Main" className="safe-bottom fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line-strong bg-card md:hidden">
           {TABS.map((t) => (
             <NavButton key={t.id} t={t} active={tab === t.id} onClick={() => setTab(t.id)} badge={t.id === "shift" ? counts.conflicts : 0} />
           ))}
         </nav>
       </div>
 
-      <div className="no-print pointer-events-none fixed inset-x-0 top-20 z-40 flex flex-col items-center gap-2 px-4 md:top-auto md:bottom-6" aria-live="polite">
+      <div className="pointer-events-none fixed inset-x-0 top-20 z-40 flex flex-col items-center gap-2 px-4 md:top-auto md:bottom-6" aria-live="polite">
         {toasts.map((t) => (
           <div
             key={t.id}
@@ -323,7 +323,7 @@ function CreateShop() {
       >
         <Field label="Shop name">{(id) => <input id={id} className={inputClass} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>
         <Field label="Location">{(id) => <input id={id} className={inputClass} value={location} onChange={(e) => setLocation(e.target.value)} />}</Field>
-        <Field label="Your name (shown on receipts)" error={error}>
+        <Field label="Your name (shown on sales)" error={error}>
           {(id) => <input id={id} className={inputClass} value={owner} onChange={(e) => setOwner(e.target.value)} required />}
         </Field>
         <Button type="submit" size="lg" disabled={busy}>

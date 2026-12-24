@@ -280,6 +280,20 @@ export function PosProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(t);
   }, [phase, online, counts.pending, serverReachable, syncNow, pullCatalogue]);
 
+  // Website orders change the stock while the till is just sitting open, so keep its figures fresh.
+  useEffect(() => {
+    if (phase !== "app" || !online || !serverReachable || counts.pending > 0) return;
+    const pull = () => {
+      if (document.visibilityState === "visible") void pullCatalogue();
+    };
+    const t = setInterval(pull, 30000);
+    document.addEventListener("visibilitychange", pull);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", pull);
+    };
+  }, [phase, online, counts.pending, serverReachable, pullCatalogue]);
+
   const setPracticeOffline = useCallback((v: boolean) => {
     try {
       localStorage.setItem(PRACTICE_KEY, v ? "1" : "0");

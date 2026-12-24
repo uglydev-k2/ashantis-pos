@@ -3,7 +3,6 @@ import { formatGHS } from "@/lib/money";
 import type { Receipt } from "@/lib/types";
 import { plural } from "@/lib/units";
 import { Badge } from "./ui";
-import { usePos } from "./PosProvider";
 
 export function formatAccra(ts: string | null | undefined, withDate = true) {
   if (!ts) return "—";
@@ -25,19 +24,14 @@ export function SyncBadge({ r }: { r: Receipt }) {
   return null;
 }
 
-/** On-screen receipt. The sale comes from the saved snapshot, never the live catalogue; only the shop's contact details are current. */
+/** Record of one sale, for returns and look-ups. It comes from the saved snapshot, never the live catalogue. */
 export function ReceiptView({ r }: { r: Receipt }) {
-  const { shop } = usePos();
   return (
-    <article className="receipt mx-auto w-full max-w-sm rounded-sm border border-line bg-white p-5 text-[15px] leading-snug" aria-label={`Receipt ${receiptName(r)}`}>
-      <header className="border-b border-line-strong pb-3 text-center">
-        <p className="font-display text-xl font-semibold">{r.shop_name}</p>
-        {shop?.location && <p className="text-sm text-muted">{shop.location}</p>}
-        {shop?.phone && <p className="tabular text-sm text-muted">{shop.phone}</p>}
-        <p className="mt-2 font-semibold">{r.receipt_no ? `Receipt #${r.receipt_no} · ${r.receipt_code}` : `Receipt code ${r.receipt_code}`}</p>
-        <p>{formatAccra(r.sold_at)}</p>
+    <article className="w-full rounded-lg border border-line bg-card p-4 text-[15px] leading-snug" aria-label={`Sale ${receiptName(r)}`}>
+      <header className="border-b border-line-strong pb-3">
+        <p className="font-semibold">{formatAccra(r.sold_at)}</p>
         <p>Cashier: {r.cashier_name}</p>
-        <div className="mt-1 flex flex-wrap justify-center gap-1 font-sans">
+        <div className="mt-1 flex flex-wrap gap-1 font-sans">
           <SyncBadge r={r} />
           {r.status === "reversed" && <Badge tone="danger">Reversed</Badge>}
         </div>
@@ -111,9 +105,6 @@ export function ReceiptView({ r }: { r: Receipt }) {
             </p>
           </div>
         )}
-        <p className="mt-4 border-t border-line pt-3 text-center text-sm text-muted">
-          Thank you. If an item is faulty, damaged or not what you ordered, bring it back within 7 days with this receipt.
-        </p>
       </footer>
     </article>
   );

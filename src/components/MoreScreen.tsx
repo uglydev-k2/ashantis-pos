@@ -55,6 +55,7 @@ export function MoreScreen() {
       </button>
       <PhoneCard />
       {isOwner && <ShopCard />}
+      {isOwner && <WebsiteCard />}
       {isOwner && <StaffCard />}
       <SignOutCard />
     </div>
@@ -128,6 +129,106 @@ function ShopCard() {
       >
         Save shop details
       </Button>
+    </Card>
+  );
+}
+
+function WebsiteCard() {
+  const { api, online, toast } = usePos();
+  const [status, setStatus] = useState<{ linked: boolean; last_used_at?: string | null } | null>(null);
+  const [key, setKey] = useState<string | null>(null);
+  const [ask, setAsk] = useState<"replace" | "off" | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    try {
+      setStatus(await api.websiteLinkStatus());
+    } catch (e) {
+      setError(describeError(toPosError(e)));
+    }
+  }, [api]);
+  useEffect(() => {
+    if (!online) return;
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [online, load]);
+  const run = async (fn: () => Promise<void>) => {
+    setError(null);
+    setAsk(null);
+    try {
+      await fn();
+      await load();
+    } catch (e) {
+      setError(describeError(toPosError(e)));
+    }
+  };
+  const create = () => run(async () => setKey((await api.createWebsiteKey()).key));
+  return (
+    <Card className="space-y-3">
+      <h2 className="text-lg font-bold">Website stock</h2>
+      <p className="text-sm text-muted">
+        {!status
+          ? online
+            ? "Checking…"
+            : "Connect to see the website link."
+          : !status.linked
+            ? "Not linked. The website still keeps its own stock figures."
+            : status.last_used_at
+              ? `Linked. The website last checked stock ${formatAccra(status.last_used_at)}.`
+              : "Key created. The website has not used it yet, so stock is not shared yet."}
+      </p>
+      {key && (
+        <Notice>
+          <p>Send this key privately to the website&apos;s developer. It is shown only once.</p>
+          <p className="my-2 rounded border border-line bg-card p-2 font-mono text-sm break-all select-all">{key}</p>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => navigator.clipboard.writeText(key).then(() => toast("Key copied"), () => toast("Could not copy. Select the key and copy it.", { tone: "danger" }))}
+          >
+            Copy key
+          </Button>
+        </Notice>
+      )}
+      {error && <Notice tone="danger">{error}</Notice>}
+      {status && !status.linked && (
+        <Button disabled={!online} onClick={create}>
+          Create link key
+        </Button>
+      )}
+      {status?.linked && !ask && (
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="secondary" disabled={!online} onClick={() => setAsk("replace")}>
+            Replace key
+          </Button>
+          <Button size="sm" variant="danger" disabled={!online} onClick={() => setAsk("off")}>
+            Turn off link
+          </Button>
+        </div>
+      )}
+      {ask && (
+        <Notice tone="warn">
+          <p>The website stops seeing the till&apos;s stock straight away{ask === "replace" ? ", until its developer puts in the new key" : ""}.</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              variant="danger"
+              onClick={() =>
+                ask === "replace"
+                  ? create()
+                  : run(async () => {
+                      await api.removeWebsiteKey();
+                      setKey(null);
+                    })
+              }
+            >
+              {ask === "replace" ? "Replace it" : "Turn it off"}
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => setAsk(null)}>
+              Keep it
+            </Button>
+          </div>
+        </Notice>
+      )}
     </Card>
   );
 }
@@ -209,13 +310,13 @@ function StaffCard() {
         }}
       >
         <h3 className="font-bold">Add a staff login</h3>
-        <Field label="Name on receipts">{(id) => <input id={id} className={inputClass} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>
+        <Field label="Name shown on sales">{(id) => <input id={id} className={inputClass} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>
         <Field label="Email (used to sign in)">{(id) => <input id={id} type="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="off" />}</Field>
         <Field label="Temporary password (8+ characters)">
           {(id) => <input id={id} type="text" className={inputClass} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} autoComplete="new-password" />}
         </Field>
         <Segmented label="Role" value={role} onChange={setRole} options={[{ value: "cashier", label: "Cashier" }, { value: "owner", label: "Owner" }]} />
-        <p className="text-sm text-muted">Cashiers can sell, find receipts and submit the closing count. They cannot change prices, stock, staff or reverse sales.</p>
+        <p className="text-sm text-muted">Cashiers can sell, look up sales and submit the closing count. They cannot change prices, stock, staff or reverse sales.</p>
         {error && <Notice tone="danger">{error}</Notice>}
         <Button type="submit" disabled={busy || !online}>
           Add staff

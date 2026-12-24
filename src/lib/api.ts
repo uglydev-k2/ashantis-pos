@@ -57,9 +57,9 @@ export function describeError(err: PosError): string {
         items
           .map((i) =>
             i.type === "price"
-              ? `${i.name} (${i.unit}, ${i.tier}) receipt says ${formatGHS(i.recorded)}, now ${i.current == null ? "no price" : formatGHS(i.current)}.`
+              ? `${i.name} (${i.unit}, ${i.tier}) this sale says ${formatGHS(i.recorded)}, now ${i.current == null ? "no price" : formatGHS(i.current)}.`
               : i.type === "conversion"
-                ? `${i.name} ${i.unit} receipt counts ${i.recorded}, catalogue now ${i.current}.`
+                ? `${i.name} ${i.unit} this sale counts ${i.recorded}, catalogue now ${i.current}.`
                 : `${i.name} (${i.unit}) is no longer sold.`,
           )
           .join(" ")
@@ -226,6 +226,15 @@ export class PosApi {
     return this.rpc<CustomerPaymentResult>("record_customer_payment", {
       p_client_id: clientId, p_customer_id: customerId, p_method: method, p_amount: amount, p_momo_reference: momoReference ?? null,
     });
+  }
+  websiteLinkStatus() {
+    return this.rpc<{ linked: boolean; created_at?: string; last_used_at?: string | null }>("website_link_status");
+  }
+  createWebsiteKey() {
+    return this.rpc<{ key: string }>("create_website_key");
+  }
+  removeWebsiteKey() {
+    return this.rpc<void>("remove_website_key");
   }
   updateMember(userId: string, role: "owner" | "cashier", active: boolean, displayName: string) {
     return this.rpc<void>("update_member", { p_user_id: userId, p_role: role, p_active: active, p_display_name: displayName });

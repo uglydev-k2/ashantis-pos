@@ -64,7 +64,7 @@ export function ReceiptsScreen() {
         out.set(s.client_sale_id, { ...s, key: s.client_sale_id, local: existing?.local });
       }
     } else {
-      setNote("Offline: showing receipts saved on this phone.");
+      setNote("Offline: showing sales saved on this phone.");
     }
     setRows([...out.values()].sort((a, b) => b.sold_at.localeCompare(a.sold_at)));
     setLoading(false);
@@ -81,15 +81,15 @@ export function ReceiptsScreen() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-3 p-3 md:p-4">
-      <h1 className="font-display text-3xl font-semibold">Receipts</h1>
+      <h1 className="font-display text-3xl font-semibold">Sales</h1>
       <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
-        <input type="search" aria-label="Receipt number or code" placeholder="Receipt # or code" className={inputClass} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input type="search" aria-label="Sale number or code" placeholder="Sale number or code" className={inputClass} value={q} onChange={(e) => setQ(e.target.value)} />
         <input type="date" aria-label="Business date" className={inputClass} value={date} onChange={(e) => setDate(e.target.value)} disabled={!!q.trim()} />
       </div>
       <Segmented label="Payment method" value={method} onChange={setMethod} options={[{ value: "all", label: "All" }, { value: "cash", label: "Cash" }, { value: "momo", label: "MoMo" }, { value: "credit", label: "Book" }]} />
       {note && <Notice tone="warn">{note}</Notice>}
       <p className="text-sm text-muted" aria-live="polite">
-        {loading ? "Loading…" : `${rows.length} receipt${rows.length === 1 ? "" : "s"} · cash ${formatGHS(cash)} · MoMo ${formatGHS(momo)}${book ? ` · on book ${formatGHS(book)}` : ""} (excluding reversed)`}
+        {loading ? "Loading…" : `${rows.length} sale${rows.length === 1 ? "" : "s"} · cash ${formatGHS(cash)} · MoMo ${formatGHS(momo)}${book ? ` · on book ${formatGHS(book)}` : ""} (excluding reversed)`}
       </p>
       <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-card">
         {rows.map((r) => (
@@ -114,7 +114,7 @@ export function ReceiptsScreen() {
             </button>
           </li>
         ))}
-        {!loading && rows.length === 0 && <li className="p-6 text-center text-muted">No receipts for this search.</li>}
+        {!loading && rows.length === 0 && <li className="p-6 text-center text-muted">No sales for this search.</li>}
       </ul>
       {open && <ReceiptDetail row={open} onClose={() => setOpen(null)} onChanged={load} />}
     </div>
@@ -147,7 +147,7 @@ function ReceiptDetail({ row, onClose, onChanged }: { row: Row; onClose: () => v
   const canReverse = isOwner && online && receipt && receipt.id && receipt.status === "completed";
   return (
     <Sheet
-      title={`Receipt ${receiptName(row)}`}
+      title={`Sale ${receiptName(row)}`}
       onClose={onClose}
       footer={
         canReverse ? (
@@ -158,7 +158,7 @@ function ReceiptDetail({ row, onClose, onChanged }: { row: Row; onClose: () => v
       }
     >
       {error && <Notice tone="danger">{error}</Notice>}
-      {receipt ? <ReceiptView r={receipt} /> : <p className="text-muted">{online ? "Loading…" : "Connect to view this receipt."}</p>}
+      {receipt ? <ReceiptView r={receipt} /> : <p className="text-muted">{online ? "Loading…" : "Connect to view this sale."}</p>}
       {isOwner && receipt && !receipt.id && <Notice tone="warn" className="mt-3">This sale has not reached the server yet. It can be reversed after it syncs.</Notice>}
       {reversing && receipt && (
         <ReverseForm
@@ -259,7 +259,7 @@ function ReverseForm({ receipt, onClose, onDone }: { receipt: Receipt; onClose: 
               <input type="checkbox" className="h-6 w-6" checked={goods} onChange={(e) => setGoods(e.target.checked)} />
               All goods came back and can be sold again
             </label>
-            <p className="text-sm text-muted">Stock comes back using the quantities printed on the receipt, even if pack sizes changed since.</p>
+            <p className="text-sm text-muted">Stock comes back using the quantities in this sale, even if pack sizes changed since.</p>
           </div>
         )}
         <Field label="Reason (required)">{(id) => <input id={id} className={inputClass} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={kind === "duplicate" ? "Tapped complete twice" : "Wrong size bought"} />}</Field>

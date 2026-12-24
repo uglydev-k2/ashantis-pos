@@ -332,14 +332,14 @@ function SyncPanel() {
           </p>
           <p className="text-sm">{i.last_error?.message}</p>
           <p className="text-sm text-muted">
-            The customer already has this receipt. It stays on the phone until resolved; it will not be deleted.{" "}
+            The customer already has the goods. This sale stays on the phone until resolved; it will not be deleted.{" "}
             {i.last_error?.code === "INSUFFICIENT_STOCK" && "If the goods really left the shop, record the missing delivery or a count correction under Stock, then retry."}
-            {i.last_error?.code === "CATALOGUE_CHANGED" && (isOwner ? "As owner you can accept the price/pack size printed on the receipt." : "Ask the owner to sign in on this phone and accept it.")}
+            {i.last_error?.code === "CATALOGUE_CHANGED" && (isOwner ? "As owner you can accept the price and pack size of this sale." : "Ask the owner to sign in on this phone and accept it.")}
             {i.last_error?.code === "OWNER_ONLY" && "The owner must sign in on this phone to approve it."}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="secondary" onClick={async () => setView((await getLocalReceipt(db!, i.client_sale_id)) ?? null)}>
-              View receipt
+              View sale
             </Button>
             {isOwner && i.last_error?.code === "CATALOGUE_CHANGED" && (
               <Button
@@ -351,14 +351,14 @@ function SyncPanel() {
                 }}
                 disabled={!online}
               >
-                Accept as printed &amp; upload
+                Accept as sold &amp; upload
               </Button>
             )}
           </div>
         </div>
       ))}
       {view && (
-        <Sheet title="Receipt on this phone" onClose={() => setView(null)}>
+        <Sheet title="Sale on this phone" onClose={() => setView(null)}>
           <ReceiptView r={view} />
         </Sheet>
       )}
