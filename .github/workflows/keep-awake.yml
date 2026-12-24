@@ -1,0 +1,21 @@
+name: Keep database awake
+
+# The free Supabase plan pauses a project after 7 days without activity.
+# This visits the live site's health check once a day, which runs one small database query.
+on:
+  schedule:
+    - cron: "17 6 * * *" # every day at 06:17 UTC (06:17 in Ghana)
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the health check
+        run: |
+          for attempt in 1 2 3; do
+            body=$(curl -sS --max-time 30 https://ashantis-pos.vercel.app/api/health) && echo "$body" | grep -q '"ok":true' && { echo "$body"; exit 0; }
+            echo "Attempt $attempt failed: $body"; sleep 20
+          done
+          exit 1

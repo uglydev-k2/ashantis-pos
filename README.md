@@ -19,7 +19,6 @@ It does what Tilla does: cash, Mobile Money and book sales, shifts and drawer co
 - **Count the shelves.** Opening stock is the website's figure, which nobody has checked against the shop.
 - **The website and this till do not share stock.** A sale here does not lower the website's figure, and an online order does not lower this one.
 - **Enter the shop's MoMo wallet** under More. MoMo is confirmed by hand by the cashier.
-- **Once hosted, turn off public sign-ups** in Supabase after the owner's account exists. The owner can still add staff.
 
 ## 1. Run it locally
 
@@ -57,6 +56,15 @@ The demo shop has her real products, with made-up staff, customers and sales. `n
 3. **Stock** > **Count stock**.
 4. **More**: shop phone, MoMo wallet and staff logins.
 5. **Shift** > enter the cash in the drawer > **Open shift**.
+
+## Online copy
+
+Live at <https://ashantis-pos.vercel.app>. Vercel deploys every push to `main`. The database is the Supabase project `ashantis-pos`, and a daily GitHub Action visits the site so the free plan does not pause it.
+
+- **The owner's login** is added in Supabase: Authentication > Users > Add user > Create new user, with "Auto Confirm User" ticked. Sign-up inside the app needs a confirmation email, which Supabase's built-in mailer does not send to outside addresses.
+- **Staff logins** are added by the owner in the app, under More.
+- **New files in `supabase/migrations`** are not applied by a push to GitHub. Run `npx supabase db push --linked` as well.
+- Never run the demo seed against this database: its passwords are written above.
 
 ## 3. Checks
 
