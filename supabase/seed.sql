@@ -1,0 +1,3 @@
+-- Intentionally empty. Demo data (shop, logins, catalogue, opening stock) is loaded with
+--   npm run seed
+-- which uses the real auth API and the same Postgres functions the app uses.

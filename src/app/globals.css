@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * Ashanti's Kitchenware till. Colours and typefaces follow ashantiskitchenware.com:
+ * warm paper, near-black ink, and her red kept for the main action on a screen.
+ * Solid fills (ink, momo, accent, danger) are dark; text on them uses `paper`.
+ */
+@theme {
+  --color-ink: #1a1a1a;
+  --color-muted: #625c55;
+  --color-paper: #f6f1ea;
+  --color-card: #fffdf9;
+  --color-raised: #eee6db;
+  --color-line: #e2d9cc;
+  --color-line-strong: #a99d8d;
+  --color-brand: #c8102e;
+  --color-brand-hover: #a50c25;
+  --color-brand-ink: #ffffff;
+  --color-brand-soft: #fbe6e8;
+  --color-accent: #8a5200;
+  --color-accent-hover: #6f4200;
+  --color-accent-soft: #fbeed3;
+  --color-danger: #8c1022;
+  --color-danger-hover: #6d0c1a;
+  --color-danger-soft: #f9e1e1;
+  --color-warn: #8a5200;
+  --color-warn-soft: #fbeed3;
+  --color-ok: #1c6b41;
+  --color-ok-soft: #e0f0e5;
+  --color-momo: #57358f;
+  --color-momo-hover: #432872;
+  --color-momo-soft: #ede6f7;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-paper);
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Strong, always-visible keyboard focus. */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--color-brand);
+}
+
+/* Figures line up in columns. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-label {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color-scheme: light;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .receipt {
+    border: 0;
+  }
+}
