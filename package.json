@@ -14,6 +14,8 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "env:local": "node scripts/write-env.mjs",
+    "webcopy:start": "supabase db start --workdir tests/website-copy",
+    "webcopy:stop": "supabase stop --workdir tests/website-copy",
     "seed": "tsx scripts/seed-demo.ts",
     "setup": "npm run db:start && npm run env:local && npm run db:reset && npm run seed"
   },

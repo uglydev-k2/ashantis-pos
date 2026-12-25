@@ -1,0 +1,6 @@
+# A throwaway stand-in for the website's database: only its stock tables, with made-up rows.
+project_id = "ashantis-webcopy"
+[db]
+port = 58422
+shadow_port = 58420
+major_version = 17

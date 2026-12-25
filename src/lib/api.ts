@@ -228,7 +228,7 @@ export class PosApi {
     });
   }
   websiteLinkStatus() {
-    return this.rpc<{ linked: boolean; created_at?: string; last_used_at?: string | null }>("website_link_status");
+    return this.rpc<{ linked: boolean; created_at?: string; last_used_at?: string | null; unmatched?: { code: string; problem: string }[]; sold_twice?: { code: string; name: string; quantity: number }[] }>("website_link_status");
   }
   createWebsiteKey() {
     return this.rpc<{ key: string }>("create_website_key");

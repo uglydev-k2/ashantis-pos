@@ -135,7 +135,7 @@ function ShopCard() {
 
 function WebsiteCard() {
   const { api, online, toast } = usePos();
-  const [status, setStatus] = useState<{ linked: boolean; last_used_at?: string | null } | null>(null);
+  const [status, setStatus] = useState<Awaited<ReturnType<typeof api.websiteLinkStatus>> | null>(null);
   const [key, setKey] = useState<string | null>(null);
   const [ask, setAsk] = useState<"replace" | "off" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -176,6 +176,24 @@ function WebsiteCard() {
               ? `Linked. The website last checked stock ${formatAccra(status.last_used_at)}.`
               : "Key created. The website has not used it yet, so stock is not shared yet."}
       </p>
+      {!!status?.sold_twice?.length && (
+        <Notice tone="danger">
+          <p className="font-bold">Sold in the shop and online at the same time</p>
+          <ul>
+            {status.sold_twice.map((x) => (
+              <li key={x.code}>
+                {x.name} {x.code}: {x.quantity} too many. Restock it, or contact the online customer.
+              </li>
+            ))}
+          </ul>
+        </Notice>
+      )}
+      {!!status?.unmatched?.length && (
+        <Notice tone="warn">
+          <p className="font-bold">Not sharing stock yet</p>
+          <p>These website codes do not match one product here: {status.unmatched.map((x) => `${x.code} (${x.problem})`).join(", ")}.</p>
+        </Notice>
+      )}
       {key && (
         <Notice>
           <p>Send this key privately to the website&apos;s developer. It is shown only once.</p>

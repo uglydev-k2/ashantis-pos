@@ -14,7 +14,7 @@ const ERRORS: Record<string, [number, string]> = {
 
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-export async function websiteCall(req: Request, fn: "website_stock" | "website_order" | "website_cancel", args: (body: Record<string, unknown>) => Record<string, unknown> = () => ({})) {
+export async function websiteCall(req: Request, fn: "website_stock" | "website_order" | "website_cancel" | "website_sync", args: (body: Record<string, unknown>) => Record<string, unknown> = () => ({})) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const service = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!url || !service) return reply({ error: "NOT_CONFIGURED", message: "Server is not configured" }, 500);

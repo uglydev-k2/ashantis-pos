@@ -134,7 +134,7 @@ interface Movement {
 
 const KIND_LABEL: Record<string, string> = {
   opening: "Opening stock", delivery: "Delivery", sale: "Sale", reversal: "Reversal", damage: "Damage",
-  count_correction: "Count correction", adjustment: "Adjustment", web_order: "Website order", web_cancel: "Website order cancelled",
+  count_correction: "Count correction", adjustment: "Adjustment", web_order: "Website order", web_cancel: "Website order cancelled", web_sync: "Website",
 };
 
 function ProductDetail({ product, onClose, onAction }: { product: Product; onClose: () => void; onAction: (k: "receive" | "adjust" | "edit") => void }) {

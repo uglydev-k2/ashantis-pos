@@ -42,3 +42,7 @@ next-env.d.ts
 
 # The template is safe to commit
 !.env.example
+
+# Local state of the stand-in website database
+tests/website-copy/supabase/.temp/
+tests/website-copy/supabase/.branches/

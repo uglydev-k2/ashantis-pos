@@ -8,7 +8,7 @@ It does what Tilla does: cash, Mobile Money and book sales, shifts and drawer co
 
 - **Model codes.** Several products share a name (three are called "Rice cooker, mixed colour"), so the code from the website is on every card, search and sale. It is stored in the framework's `variant` field. Typing a full code in Sell and pressing Enter adds that product.
 - **Photos.** Each product links to its photo on the website, shown small and kept on the device for offline use.
-- **Her catalogue.** An empty shop can load the 77 website products in one go (`src/data/catalogue.json`, copied on 24 Dec 2026).
+- **Her catalogue.** An empty shop can load the website's products in one go: 77 models, listed as 78 products because model 2050 is counted by colour (`src/data/catalogue.json`, copied on 24 Dec 2026).
 - **Count stock.** One sheet for the whole shop. Sales made after a shelf was counted are kept.
 - **Receive delivery.** One sheet for a whole container.
 - **One stock count with the website.** The website reads stock from the till and takes stock from it when someone orders. See [docs/website-link.md](docs/website-link.md).
@@ -19,7 +19,7 @@ It does what Tilla does: cash, Mobile Money and book sales, shifts and drawer co
 
 - **Set a price for the 10-piece cookware set UC-TS0810.** The website lists it at GH₵1.00, so it was loaded without a price and cannot be sold until it has one.
 - **Count the shelves.** Opening stock is the website's figure, which nobody has checked against the shop.
-- **Connect the website.** The till's side of the stock link is ready, but the website still keeps its own figures until its developer follows [docs/website-link.md](docs/website-link.md).
+- **Connect the website.** It keeps its own stock figures until the link is switched on. [docs/switch-on.md](docs/switch-on.md) links the two databases without changing the website's code. [docs/website-link.md](docs/website-link.md) is the other way, for the website's developer.
 - **Enter the shop's MoMo wallet** under More. MoMo is confirmed by hand by the cashier.
 
 ## 1. Run it locally
@@ -54,7 +54,7 @@ The demo shop has her real products, with made-up staff, customers and sales. `n
 ## 2. Setting up the real shop
 
 1. **Create an owner account**, then **Set up your shop**.
-2. **Stock** > **Load 77 products**.
+2. **Stock** > **Load 78 products**.
 3. **Stock** > **Count stock**.
 4. **More**: shop phone, MoMo wallet and staff logins.
 5. **Shift** > enter the cash in the drawer > **Open shift**.
@@ -81,6 +81,15 @@ npm run test:unit
 ```
 ```bash
 npx vitest run tests/integration
+```
+
+The stock link has its own tests, which also need a stand-in for the website's database:
+
+```bash
+npm run webcopy:start
+```
+```bash
+npx vitest run tests/link
 ```
 
 The integration tests need the local database running. They create their own shops and remove them.
